@@ -107,10 +107,18 @@ section{padding:58px 0 8px}
 .contact .wrap{padding:54px 28px 40px}
 .contact h2{margin:0 0 8px;font-size:26px;font-weight:800}
 .contact p.sub{margin:0;color:#9db3c9;font-size:14px}
-.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.ways{display:flex;flex-wrap:wrap;align-items:stretch;gap:14px;margin-top:30px}
 .way{border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:16px 20px}
+.way.wx,.way.mail{flex:1 1 420px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .way span{display:block;font-size:11.5px;color:#8fa8c0;letter-spacing:.14em;margin-bottom:6px}
 .way b{font-size:16px;font-weight:600;color:#fff}
+.way.wx b,.way.mail b{font-family:"Bahnschrift","DIN Alternate",Consolas,monospace;font-size:21px;letter-spacing:.02em;font-weight:700;word-break:break-all}
+.copy{appearance:none;border:1px solid rgba(255,179,122,.55);background:rgba(226,88,43,.16);color:#ffd2b5;font-size:12.5px;padding:9px 16px;border-radius:8px;cursor:pointer;letter-spacing:.04em;font-family:inherit}
+.copy:hover{background:rgba(226,88,43,.3);color:#fff}
+.copy.ok{border-color:#7fd8a6;color:#b9f2d0;background:rgba(63,167,110,.22)}
+.way.tip{flex:1 1 100%;display:flex;flex-direction:column;justify-content:center}
+.way.tip p{margin:0;font-size:13px;color:#a9bfd5;line-height:1.8}
+.way.tip p em{font-style:normal;color:#fff;font-weight:600}
 .note{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;color:#8fa8c0;line-height:1.9}
 
 @media (max-width:820px){
@@ -147,6 +155,7 @@ section{padding:58px 0 8px}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   section{padding:30px 0 4px}
   .contact{margin-top:30px}
+  .copy{display:none}
 }
 </style>
 </head>
@@ -420,11 +429,20 @@ section{padding:58px 0 8px}
 <footer class="contact" id="contact">
   <div class="wrap">
     <h2>有设备要接、有老机台要改，聊聊。</h2>
-    <p class="sub">支持远程演示任意一个案例的可运行版本；不接只能出方案不出活的需求。</p>
+    <p class="sub">加微信请备注来意；支持远程演示任意一个案例的可运行版本；不接只能出方案、不出活的需求。</p>
     <div class="ways">
-      <div class="way"><span>WECHAT / 微信</span><b>【待填写】</b></div>
-      <div class="way"><span>PHONE / 手机</span><b>【待填写】</b></div>
-      <div class="way"><span>MAIL / 邮箱</span><b>【待填写】</b></div>
+      <div class="way wx">
+        <div><span>WECHAT / 微信</span><b id="wxid">Luoluo_Dad0609</b></div>
+        <button class="copy" type="button" onclick="copyText('wxid', this)">复制微信号</button>
+      </div>
+      <div class="way mail">
+        <div><span>MAIL / 邮箱</span><b id="mailid">282504061@qq.com</b></div>
+        <button class="copy" type="button" onclick="copyText('mailid', this)">复制邮箱</button>
+      </div>
+      <div class="way tip">
+        <span>ADD NOTE / 添加时请备注</span>
+        <p>加微信请备注 <em>「设备类型 / 项目需求」</em>，比如：染色机 HMI 复刻、老化设备数据采集、视觉检测。看到备注我会直接进入正题。</p>
+      </div>
     </div>
     <div class="note">
       说明：以上案例均为本人独立开发；界面截图取自各系统可运行版本，文中已隐去客户与品牌信息，部分项目名做了泛化处理。<br>
@@ -433,5 +451,13 @@ section{padding:58px 0 8px}
   </div>
 </footer>
 
+<script>
+function copyText(id, btn){
+  var t=document.getElementById(id).innerText.trim(), old=btn.innerText;
+  function done(){btn.innerText='已复制';btn.classList.add('ok');setTimeout(function(){btn.innerText=old;btn.classList.remove('ok')},1600)}
+  function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fallback)}else{fallback()}
+}
+</script>
 </body>
 </html>
